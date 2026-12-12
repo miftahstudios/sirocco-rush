@@ -1,0 +1,1 @@
+{ "name": "Sirocco Rush", "short_name": "Sirocco Rush", "description": "A free one-button flying game from Miftah Studios.", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#181310", "theme_color": "#181310", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

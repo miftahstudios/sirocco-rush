@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#181310" />
+    <meta name="description" content="Sirocco Rush — a one-button courier run over souk rooftops and out across the canyon." />
+    <title>Sirocco Rush — a free one-button flying game from Miftah Studios</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="frame">
+      <div class="stage" id="stage">
+        <canvas id="game" width="900" height="540" aria-label="Sirocco Rush: a one-button desert flyer"></canvas>
+
+        <div class="hud" id="hud" hidden>
+          <div class="hud-top">
+            <div class="hud-dist">
+              <span id="hud-distance">0</span><span class="unit">m</span>
+              <div class="hud-best" id="hud-best">best 0 m</div>
+            </div>
+            <div class="hud-right">
+              <div class="hud-purse"><span class="coin" aria-hidden="true"></span><span id="hud-dirhams">0</span></div>
+              <div class="hud-rank" id="hud-rank">Wadi Runner</div>
+              <div class="hud-buttons">
+                <button class="sound" data-action="mute" data-ui aria-label="Toggle sound" id="hud-sound">♪</button>
+                <button class="sound" data-action="pause" data-ui aria-label="Pause">II</button>
+              </div>
+            </div>
+          </div>
+          <div class="hud-hint" id="hud-hint">HOLD to climb &nbsp;·&nbsp; RELEASE to sink</div>
+        </div>
+
+        <section class="screen" id="screen-title" data-ui>
+          <div class="panel panel--title">
+            <p class="eyebrow">A one-button courier run</p>
+            <h1 class="logo">SIROCCO <em>RUSH</em></h1>
+            <p class="tagline">
+              Strap on the wind-pack, lift off over the souk and carry the sealed satchel
+              across the canyon. How far can you fly?
+            </p>
+            <div class="how">
+              <div><b>HOLD</b><span>climb</span></div>
+              <div><b>RELEASE</b><span>sink</span></div>
+              <div><b>ONE HIT</b><span>ends the run</span></div>
+            </div>
+            <div class="stats">
+              <div><span id="title-best">0 m</span><small>best distance</small></div>
+              <div><span id="title-rank">Wadi Runner</span><small>rank</small></div>
+              <div><span id="title-dirhams">0</span><small>dirhams carried</small></div>
+            </div>
+            <div class="missions" id="title-missions" aria-label="Missions"></div>
+            <div class="actions">
+              <button class="btn btn--primary" data-action="start">Begin the run</button>
+              <button class="btn" data-action="shop">Workshop</button>
+              <button class="btn btn--quiet" data-action="mute" aria-label="Toggle sound" id="title-sound">♪</button>
+            </div>
+            <p class="foot">The course is the same every time, so you can learn it.</p>
+            <p class="foot turn">Turn your phone sideways for a bigger view.</p>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-results" data-ui hidden>
+          <div class="panel">
+            <p class="eyebrow" id="result-cause">The wind-pack sputters out</p>
+            <h2 class="heading">Run over</h2>
+            <div class="result-grid">
+              <div class="result-big"><span id="result-distance">0</span><small>metres</small></div>
+              <div><span id="result-dirhams">0</span><small>dirhams this run</small></div>
+              <div><span id="result-coins">0</span><small>coins gathered</small></div>
+            </div>
+            <p class="ribbon" id="result-best" hidden>New best distance</p>
+            <p class="rank-line" id="result-rank"></p>
+            <div class="missions" id="result-missions" aria-label="Mission progress"></div>
+            <div class="actions">
+              <button class="btn btn--primary" data-action="start">Fly again</button>
+              <button class="btn" data-action="shop">Workshop</button>
+              <button class="btn btn--quiet" data-action="title">Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-shop" data-ui hidden>
+          <div class="panel panel--wide">
+            <p class="eyebrow">The inventor’s workshop</p>
+            <h2 class="heading">Wind-pack liveries</h2>
+            <p class="purse-line">Purse: <b id="shop-wallet">0</b> dirhams</p>
+            <div class="items" id="shop-items"></div>
+            <div class="actions">
+              <button class="btn" data-action="back">Back</button>
+              <button class="btn btn--quiet" data-action="mute" aria-label="Toggle sound">♪</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-pause" data-ui hidden>
+          <div class="panel panel--narrow">
+            <p class="eyebrow">Caught in a lull</p>
+            <h2 class="heading">Paused</h2>
+            <p class="tagline">The courier holds his line above the rooftops.</p>
+            <div class="actions">
+              <button class="btn btn--primary" data-action="resume">Resume</button>
+              <button class="btn" data-action="title">End run</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="toast" id="toast" role="status" hidden></div>
+      </div>
+      <p class="credit">Hold Space, click, or touch anywhere to fly.</p>
+    </main>
+    <noscript><p class="noscript">Sirocco Rush needs JavaScript.</p></noscript>
+    <script type="module" src="src/main.js"></script>
+    <script>
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js');
+    </script>
+  </body>
+</html>

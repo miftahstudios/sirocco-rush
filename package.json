@@ -1,0 +1,6 @@
+{
+  "name": "sirocco-rush",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node tools/check.mjs && node tools/survive.mjs 12000" }
+}
